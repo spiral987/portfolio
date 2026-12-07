@@ -176,6 +176,8 @@ main {
 /* Responsive Styles for Mobile */
 @media (max-width: 768px) {
   .hero-header {
+    /* Keep the illustration within the visible screen, including browser controls. */
+    height: 100svh;
     /* スマホ用ライトモード画像 */
     background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0) 70%, var(--background)), url('/images/header-light-mobile.png');
     /* 画像の位置調整（必要に応じて center top などに変えてください） */
@@ -195,8 +197,8 @@ main {
 
   .hero-header,
   .hero-header::after {
-    background-attachment: fixed;
-    /* 背景固定 */
+    /* iOS enlarges fixed backgrounds and can ignore their size and position. */
+    background-attachment: scroll;
   }
 
 
